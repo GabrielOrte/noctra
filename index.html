@@ -1,0 +1,585 @@
+  <!doctype html>
+  <html lang="pt-br">
+    <head>
+      <meta charset="UTF-8" />
+      <title>Noctra</title>
+      <style>
+        body {
+          margin: 0;
+          font-family: Georgia, serif;
+          background: #0b0b0f;
+          color: #eee;
+        }
+        header {
+          padding: 25px;
+          text-align: center;
+          font-size: 2.8rem;
+          color: #c1121f;
+          letter-spacing: 3px;
+        }
+
+        #lore {
+          padding: 40px 20px;
+        }
+
+        .lore-box {
+          max-width: 900px;
+          margin: auto;
+          background: linear-gradient(145deg, #0f0f14, #1a1a22);
+          border: 1px solid #2a2a35;
+          border-radius: 12px;
+          padding: 30px;
+          box-shadow: 0 0 25px rgba(0, 0, 0, 0.9);
+        }
+
+        .lore-box h2 {
+          text-align: center;
+          color: #e63946;
+          font-size: 2rem;
+          margin-bottom: 15px;
+          letter-spacing: 2px;
+        }
+
+        .lore-box p {
+          line-height: 1.7;
+          margin-bottom: 14px;
+          color: #cfcfcf;
+          font-size: 0.95rem;
+        }
+
+        .lore-box em {
+          color: #999;
+          display: block;
+          text-align: center;
+          margin-bottom: 20px;
+        }
+
+        .lore-box strong {
+          color: #f1faee;
+        }
+
+        #search {
+          display: block;
+          margin: 10px auto;
+          padding: 12px;
+          width: 60%;
+          background: #111;
+          border: 1px solid #333;
+          color: #fff;
+          border-radius: 8px;
+        }
+        .container {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 20px;
+          padding: 20px;
+        }
+        .card {
+          background: #111;
+          border: 1px solid #333;
+          border-radius: 12px;
+          padding: 18px;
+          box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+          transition: 0.2s;
+          cursor: pointer;
+        }
+        .card:hover {
+          transform: scale(1.03);
+          border-color: #c1121f;
+        }
+        .name {
+          font-size: 1.4rem;
+          color: #f1faee;
+          margin-bottom: 5px;
+        }
+        .role {
+          font-size: 0.9rem;
+          color: #888;
+          margin-bottom: 10px;
+        }
+        .section {
+          margin-top: 10px;
+        }
+        .section b {
+          color: #e63946;
+        }
+        ul {
+          padding-left: 18px;
+          margin: 5px 0;
+        }
+        li {
+          margin-bottom: 4px;
+        }
+
+        /* ===== MODAL ===== */
+
+        .modal {
+          display: none;
+          position: fixed;
+          z-index: 999;
+          left: 0;
+          top: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+          background: #111;
+          margin: 5% auto;
+          padding: 25px;
+          border: 1px solid #444;
+          width: 90%;
+          max-width: 600px;
+          border-radius: 12px;
+          box-shadow: 0 0 20px rgba(0, 0, 0, 0.9);
+          animation: fadeIn 0.2s ease;
+        }
+
+        #closeModal {
+          float: right;
+          font-size: 1.5rem;
+          cursor: pointer;
+          color: #aaa;
+        }
+
+        #closeModal:hover {
+          color: #fff;
+        }
+
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: scale(0.95);
+          }
+          to {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+
+        /* Ajustes gerais para telas menores */
+        @media (max-width: 768px) {
+          header {
+            font-size: 2rem;
+            padding: 15px;
+          }
+
+          #lore {
+            padding: 20px 10px;
+          }
+
+          .lore-box {
+            padding: 20px;
+          }
+
+          .lore-box h2 {
+            font-size: 1.5rem;
+          }
+
+          .lore-box p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+          }
+
+          #search {
+            width: 90%;
+            font-size: 0.9rem;
+          }
+
+          .container {
+            grid-template-columns: 1fr;
+            padding: 10px;
+          }
+
+          .card {
+            padding: 14px;
+          }
+
+          .name {
+            font-size: 1.2rem;
+          }
+
+          .section {
+            font-size: 0.9rem;
+          }
+        }
+
+        /* Ajustes para telas muito pequenas (celulares) */
+        @media (max-width: 480px) {
+          header {
+            font-size: 1.6rem;
+          }
+
+          .lore-box {
+            padding: 15px;
+          }
+
+          .lore-box p {
+            font-size: 0.85rem;
+          }
+
+          .card {
+            padding: 12px;
+          }
+
+          .name {
+            font-size: 1.1rem;
+          }
+
+          li {
+            font-size: 0.8rem;
+          }
+        }
+      </style>
+    </head>
+    <body>
+      <header>Noctra</header>
+
+      <section id="lore">
+        <div class="lore-box">
+          <h2>Noctra</h2>
+          <p>
+            <em
+              >“Noctra é a energia que emerge na ausência de luz — onde estratégia
+              supera força bruta.”</em
+            >
+          </p>
+
+          <p>
+            No início, tudo era sustentado pelo Lumen Primus — a essência
+            primordial da existência. Dele nasciam a vida, o tempo e a própria
+            matéria. Enquanto permanecia intocado, o mundo seguia seu ciclo
+            natural: tudo que surgia, um dia chegava ao fim. E nesse equilíbrio,
+            havia ordem.
+          </p>
+
+          <p>
+            Mas a humanidade aprendeu a alcançar o Lumen. Reis, sábios e
+            conquistadores passaram a moldá-lo, transformando sua essência em
+            poder. Feridas deixaram de existir. A morte tornou-se incerta. A
+            guerra perdeu seu fim.
+          </p>
+
+          <p>
+            O que parecia uma era de ascensão… era, na verdade, o início do
+            colapso.
+          </p>
+
+          <p>
+            O Lumen começou a transbordar. A realidade, incapaz de conter tamanha
+            energia, perdeu seus limites. Corpos se regeneravam sem cessar.
+            Criaturas permaneciam presas entre viver e morrer. O tempo falhava,
+            repetindo-se em ciclos imperfeitos.
+          </p>
+
+          <p>A existência tornou-se infinita — e, por isso, vazia de sentido.</p>
+
+          <p>
+            Desesperados, antigos sábios buscaram restaurar o equilíbrio. Não
+            criaram uma arma, nem um deus… mas um limite.
+          </p>
+
+          <p><strong>Assim nasceu a Noctra.</strong></p>
+
+          <p>
+            Uma força feita da ausência, do vazio entre os instantes, capaz de
+            conter o excesso do Lumen e devolver ao mundo aquilo que ele havia
+            perdido: o fim.
+          </p>
+
+          <p>E por um breve momento… funcionou.</p>
+
+          <p>
+            O tempo voltou a fluir. A morte retomou seu lugar. O mundo respirou
+            novamente.
+          </p>
+
+          <p>Mas a Noctra não era apenas contenção.</p>
+
+          <p>Ela crescia. Aprendia. Se expandia.</p>
+
+          <p>
+            O que antes encerrava excessos passou a consumir tudo — não apenas
+            corpos, mas memórias, histórias… a própria existência.
+          </p>
+
+          <p>
+            Cidades desapareceram sem ruínas. Nomes foram esquecidos antes mesmo
+            de serem ditos.
+          </p>
+
+          <p>
+            <strong>O mundo não foi destruído. Ele está sendo apagado.</strong>
+          </p>
+
+          <p>
+            Agora, sob um céu onde a luz já não alcança, restam apenas fragmentos
+            do que um dia existiu. E entre esses fragmentos, surgem aqueles
+            capazes de tocar a Noctra… e sobreviver.
+          </p>
+
+          <p>
+            Não são heróis. Nem salvadores. São guerreiros que lutam não apenas
+            por vitória, mas por permanência.
+          </p>
+
+          <p>
+            <strong
+              >Pois em Noctra, desaparecer não é morrer. É nunca ter sido.</strong
+            >
+          </p>
+        </div>
+      </section>
+
+      <input id="search" placeholder="Buscar personagem..." />
+      <div class="container" id="cards"></div>
+
+            <div id="modal" class="modal">
+        <div class="modal-content">
+          <span id="closeModal">&times;</span>
+          <div id="modalBody"></div>
+        </div>
+      </div>
+
+      <script>
+        const characters = [
+          {
+            name: "Valognes, o Quebrado",
+            role: "Tank agressivo",
+            habilidade: "Ganha dano ao perder vida",
+            traco: "Nunca pode ser curado completamente",
+            posicao: ["Mais dano na posição 1"],
+          },
+          {
+            name: "Seraphine, a Cega",
+            role: "Suporte / Cura",
+            habilidade: "Cura aliados",
+            traco: "Nunca erra, mas não causa crítico",
+            posicao: ["Cura maior na posição 3", "Na frente: cura reduzida"],
+          },
+          {
+            name: "Caen, o Carrasco",
+            role: "Burst",
+            habilidade: "Executa inimigos com pouca vida",
+            traco: "Ganha estresse ao matar",
+            posicao: ["Execução só posição 1 ou 2"],
+          },
+          {
+            name: "Dyel, o Apodrecido",
+            role: "Veneno",
+            habilidade: "Aplica dano contínuo",
+            traco: "Envenenados causam menos dano",
+            posicao: ["Mais forte na posição 2"],
+          },
+          {
+            name: "Raynald, o Colosso",
+            role: "Tank",
+            habilidade: "Protege aliados",
+            traco: "Imune a controle",
+            posicao: ["Só protege na posição 1"],
+          },
+          {
+            name: "Perci, o Herege",
+            role: "Invocador",
+            habilidade: "Invoca entidade",
+            traco: "Ganha estresse ao invocar",
+            posicao: ["Invoca na posição 3", "Se cheia: não invoca"],
+          },
+          {
+            name: "Ditton, a Incendiária",
+            role: "Área",
+            habilidade: "Dano em área",
+            traco: "Pode atingir aliados",
+            posicao: ["Posição 3: atinge todos", "Na frente: risco de aliados"],
+          },
+          {
+            name: "Maignart, a Fragmentada",
+            role: "Caos",
+            habilidade: "Efeito aleatório",
+            traco: "Nunca repete efeito",
+            posicao: ["Mais caótico na posição 2"],
+          },
+          {
+            name: "FritzHerbert, o Juramentado",
+            role: "Duelista",
+            habilidade: "Marca alvo",
+            traco: "Só ataca alvo marcado",
+            posicao: ["Mais dano na posição 1", "Perde bônus fora"],
+          },
+          {
+            name: "Selene, a Profanadora",
+            role: "Anti-cura",
+            habilidade: "Bloqueia cura",
+            traco: "Se cura ao atacar",
+            posicao: ["Mais forte posição 2"],
+          },
+          {
+            name: "Zarath, o Dissoluto",
+            role: "Mago",
+            habilidade: "Escala com estresse",
+            traco: "Se machuca ao usar",
+            posicao: ["Posição 3 atinge qualquer"],
+          },
+          {
+            name: "Alba, a Devota",
+            role: "Suporte",
+            habilidade: "Remove estresse",
+            traco: "Absorve estresse",
+            posicao: ["Melhor posição 3", "Na frente piora"],
+          },
+          {
+            name: "Ravok, o Devorador",
+            role: "Sustain",
+            habilidade: "Rouba vida",
+            traco: "Precisa atacar sempre",
+            posicao: ["Melhor posição 1"],
+          },
+          {
+            name: "Lyra, a Dissonante",
+            role: "Debuff",
+            habilidade: "Reduz atributos",
+            traco: "Fica mais forte em grupo",
+            posicao: ["Multi alvo posição 2"],
+          },
+          {
+            name: "Savignir, o Imutável",
+            role: "Anti-controle",
+            habilidade: "Ignora efeitos",
+            traco: "Não recebe buffs",
+            posicao: ["Imune total posição 1"],
+          },
+          {
+            name: "Velkan, o Rasgador",
+            role: "Agressivo",
+            habilidade: "Ataques múltiplos",
+            traco: "Fica vulnerável",
+            posicao: ["Só 1 ou 2", "Retaguarda fraco"],
+          },
+          {
+            name: "Gastrolord, o Penitente",
+            role: "Suporte",
+            habilidade: "Absorve dano",
+            traco: "Ganha poder ao sofrer",
+            posicao: ["Só posição 2"],
+
+          },
+          {
+            name: "Mirel, a Tecelã de Ossos",
+            role: "Invocação",
+            habilidade: "Invoca esqueletos",
+            traco: "Cura ao perder invocados",
+            posicao: ["Invoca na posição 1"],
+          },
+          {
+            name: "Kaviel, o Sanguinário",
+            role: "Agressivo",
+            habilidade: "Dano crescente",
+            traco: "Perde controle",
+            posicao: ["Na posição 1 sempre ataca"],
+          },
+          {
+            name: "Torvaki, o Quebra-Fé",
+            role: "Controle",
+            habilidade: "Remove buffs",
+            traco: "Ganha dano ao remover",
+            posicao: ["Remove tudo posição 2"],
+          },
+          {
+            name: "Gorim, o Ferreiro Amaldiçoado",
+            role: "Buff",
+            habilidade: "Fortalece aliados",
+            traco: "Tem efeito colateral",
+            posicao: ["Melhor posição 3"],
+          },
+          {
+            name: "Selvor, o Parasita",
+            role: "Dreno",
+            habilidade: "Gruda em alvo",
+            traco: "Troca ao matar",
+            posicao: ["Só posição 1 ou 2"],
+          },
+          {
+            name: "Brennak, o Indomável",
+            role: "Anti-estresse",
+            habilidade: "Ignora mental",
+            traco: "Converte estresse",
+            posicao: ["Posição 1 vira dano"],
+          },
+          {
+            name: "Lunara, a Devoradora de Luz",
+            role: "Anti-recurso",
+            habilidade: "Remove efeitos",
+            traco: "Fica mais forte ao remover",
+            posicao: ["Remove globais posição 3"],
+          },
+        ];
+  const container = document.getElementById("cards");
+  const modal = document.getElementById("modal");
+  const modalBody = document.getElementById("modalBody");
+  const closeModal = document.getElementById("closeModal");
+
+  function render(list) {
+    container.innerHTML = "";
+
+    list.forEach((c) => {
+      const el = document.createElement("div");
+      el.className = "card";
+
+      el.innerHTML = `
+        <div class="name">${c.name}</div>
+        <div class="role">${c.role}</div>
+        <div class="section"><b>Habilidade:</b> ${c.habilidade}</div>
+        <div class="section"><b>Traço:</b> ${c.traco}</div>
+        <div class="section"><b>Posicionamento:</b>
+          <ul>${c.posicao.map((p) => `<li>${p}</li>`).join("")}</ul>
+        </div>
+      `;
+
+      el.addEventListener("click", () => {
+        modal.style.display = "block";
+
+        modalBody.innerHTML = `
+          <h2>${c.name}</h2>
+          <p><b>Função:</b> ${c.role}</p>
+          <p><b>Habilidade:</b> ${c.habilidade}</p>
+          <p><b>Traço:</b> ${c.traco}</p>
+          <p><b>Posicionamento:</b></p>
+          <ul>${c.posicao.map((p) => `<li>${p}</li>`).join("")}</ul>
+        `;
+      });
+
+      container.appendChild(el);
+    });
+  }
+
+  // fechar modal
+  closeModal.onclick = () => (modal.style.display = "none");
+
+  window.onclick = (e) => {
+    if (e.target === modal) {
+      modal.style.display = "none";
+    }
+  };
+
+  // busca
+  document.getElementById("search").addEventListener("input", (e) => {
+    const v = e.target.value.toLowerCase();
+
+    const filtered = characters.filter(
+      (c) =>
+        c.name.toLowerCase().includes(v) ||
+        c.role.toLowerCase().includes(v)
+    );
+
+    render(filtered);
+  });
+
+  // render inicial
+  render(characters);
+</script> 
+
+    </body>
+  </html>
